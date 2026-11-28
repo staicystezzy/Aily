@@ -1,0 +1,187 @@
+
+
+<?php
+// Capture the affiliate ID from the URL parameter, default to 'None' if not present
+$affiliate_id = isset($_GET['aff']) ? htmlspecialchars($_GET['aff']) : '';
+$sponsor_name = !empty($affiliate_id) ? $affiliate_id : 'None';
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account - Registration</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .register-container {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+        .register-container h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #4CAF50;
+            outline: none;
+        }
+        .form-group input[readonly] {
+            background-color: #e9ecef;
+            cursor: not-allowed;
+            color: #495057;
+        }
+        .phone-group {
+            display: flex;
+            gap: 10px;
+        }
+        .phone-group select {
+            width: 35%;
+        }
+        .phone-group input {
+            width: 65%;
+        }
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+        .btn-submit:hover {
+            background-color: #45a049;
+        }
+        .login-link {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+            color: #666;
+        }
+        .login-link a {
+            color: #4CAF50;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+        .required {
+            color: #e74c3c;
+        }
+    </style>
+</head>
+<body>
+
+<div class="register-container">
+    <h2>Create Account</h2>
+    <!-- Change 'process_register.php' to your actual form processing script -->
+    <form action="process_register.php" method="POST">
+        
+        <!-- Sponsor / Affiliate Field -->
+        <div class="form-group">
+            <label for="sponsor">Sponsor <span class="required">*</span></label>
+            <input type="text" id="sponsor" name="sponsor" value="<?php echo $sponsor_name; ?>" readonly>
+            <input type="hidden" name="aff" value="<?php echo $affiliate_id; ?>">
+        </div>
+
+        <!-- Username Field -->
+        <div class="form-group">
+            <label for="username">Username <span class="required">*</span></label>
+            <input type="text" id="username" name="username" required placeholder="Enter your username">
+        </div>
+
+        <!-- Country Field -->
+        <div class="form-group">
+            <label for="country">Country <span class="required">*</span></label>
+            <select id="country" name="country" required onchange="updatePhoneCode(this)">
+                <option value="KENYA" data-code="+254" selected>KENYA (+254)</option>
+                <option value="BOTSWANA" data-code="+267">BOTSWANA (+267)</option>
+                <option value="CAMEROON" data-code="+237">CAMEROON (+237)</option>
+                <option value="GHANA" data-code="+233">GHANA (+233)</option>
+                <option value="MALAWI" data-code="+265">MALAWI (+265)</option>
+                <option value="RWANDA" data-code="+250">RWANDA (+250)</option>
+                <option value="TANZANIA" data-code="+255">TANZANIA (+255)</option>
+                <option value="UGANDA" data-code="+256">UGANDA (+256)</option>
+                <option value="ZAMBIA" data-code="+260">ZAMBIA (+260)</option>
+            </select>
+        </div>
+
+        <!-- Phone Number Field -->
+        <div class="form-group">
+            <label for="phone">Phone number <span class="required">*</span></label>
+            <div class="phone-group">
+                <input type="text" id="phone_code" name="phone_code" value="+254" readonly style="width: 35%;">
+                <input type="tel" id="phone" name="phone" required placeholder="7XX XXX XXX" style="width: 65%;">
+            </div>
+        </div>
+
+        <!-- Password Field -->
+        <div class="form-group">
+            <label for="password">Password <span class="required">*</span></label>
+            <input type="password" id="password" name="password" required placeholder="Enter your password">
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn-submit">Create Account</button>
+
+        <!-- Login Link -->
+        <div class="login-link">
+            Already have an account? <a href="login.php">Login instead</a>
+        </div>
+    </form>
+</div>
+
+<script>
+    // Automatically update the phone code when the country changes
+    function updatePhoneCode(selectElement) {
+        const selectedOption = selectElement.options[selectElement.selectedIndex];
+        const countryCode = selectedOption.getAttribute('data-code');
+        document.getElementById('phone_code').value = countryCode;
+    }
+</script>
+
+</body>
+</html>
